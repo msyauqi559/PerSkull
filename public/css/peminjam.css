@@ -1,0 +1,370 @@
+/* ========================================================
+   PerSkull - Gaya Khusus Area Peminjam (Sidebar Kiri Terang)
+   Palet Warm Dashboard: Putih, Cream #FAF6EE, Sand #E2D7C8,
+   Charcoal #1F1F1D, Amber #D88A22, Amber Muda #F6E3C4.
+   ======================================================== */
+
+.peminjam-shell {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--ps-cream, #FAF6EE);
+}
+
+/* Sidebar Kiri Krem Hangat 260px (#F2EADB - selaras Warm Dashboard, berbeda dari Admin Charcoal) */
+.peminjam-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: var(--ps-cream-deep, #F2EADB);
+    border-right: 1.5px solid var(--ps-sand, #E2D7C8);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1030;
+}
+
+.peminjam-brand-box {
+    padding: 20px 20px 18px;
+    border-bottom: 1.5px solid var(--ps-sand, #E2D7C8);
+}
+
+.peminjam-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.peminjam-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: var(--ps-charcoal, #1F1F1D);
+    color: var(--ps-amber, #D88A22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.peminjam-brand-text {
+    font-family: var(--ps-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.peminjam-brand-text span {
+    color: var(--ps-amber, #D88A22);
+}
+
+.peminjam-brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    margin-top: 2px;
+}
+
+/* Navigasi Menu Sidebar */
+.peminjam-nav-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+}
+
+.peminjam-nav-group-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    padding: 0 12px;
+    margin: 14px 0 6px;
+}
+
+.peminjam-nav-group-label:first-child {
+    margin-top: 2px;
+}
+
+.peminjam-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    text-decoration: none;
+    margin-bottom: 3px;
+    border-left: 3px solid transparent;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.peminjam-nav-link i {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.peminjam-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.65);
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.peminjam-nav-link:focus-visible {
+    outline: 2px solid var(--ps-amber, #D88A22);
+    outline-offset: 1px;
+}
+
+.peminjam-nav-link.active {
+    background-color: #FFFFFF;
+    color: var(--ps-charcoal, #1F1F1D);
+    font-weight: 700;
+    border-left-color: var(--ps-amber, #D88A22);
+    box-shadow: 0 2px 6px rgba(31, 31, 29, 0.05);
+}
+
+.peminjam-nav-link.active i {
+    color: var(--ps-amber-dark, #8A5410);
+}
+
+.peminjam-nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--ps-amber-light, #F6E3C4);
+    color: var(--ps-amber-dark, #8A5410);
+    font-variant-numeric: tabular-nums;
+}
+
+.peminjam-nav-badge.is-danger {
+    background-color: #F8DDD7;
+    color: #A63A2B;
+}
+
+/* Dasar Sidebar: Profil & Keluar */
+.peminjam-sidebar-footer {
+    padding: 14px 16px 16px;
+    border-top: 1.5px solid var(--ps-sand, #E2D7C8);
+    background-color: #EAE0CE;
+}
+
+.peminjam-user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.peminjam-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: var(--ps-amber, #D88A22);
+    color: var(--ps-charcoal, #1F1F1D);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.peminjam-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.peminjam-user-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ps-charcoal, #1F1F1D);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.peminjam-user-handle {
+    font-size: 11.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.peminjam-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    color: #A63A2B;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.peminjam-logout-btn:hover {
+    background-color: #F8DDD7;
+    border-color: #A63A2B;
+}
+
+/* Area Konten Utama + Topbar Krem Halus */
+.peminjam-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.peminjam-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+    background-color: var(--ps-cream, #FAF6EE);
+    border-bottom: 1.5px solid var(--ps-sand, #E2D7C8);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.peminjam-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.peminjam-topbar-title {
+    font-family: var(--ps-font-body);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--ps-charcoal, #1F1F1D);
+    margin: 0;
+}
+
+.peminjam-topbar-subtitle {
+    font-size: 13px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    margin: 2px 0 0;
+    line-height: 1.4;
+}
+
+.peminjam-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    background-color: #FFFFFF;
+    color: var(--ps-charcoal, #1F1F1D);
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.peminjam-menu-toggle:hover {
+    background-color: var(--ps-cream, #FAF6EE);
+    border-color: var(--ps-amber, #D88A22);
+}
+
+.peminjam-content {
+    flex: 1;
+    padding: 24px 28px 32px;
+}
+
+/* Footer Tipis di Dasar Konten */
+.peminjam-footer {
+    border-top: 1.5px solid var(--ps-sand, #E2D7C8);
+    background-color: var(--ps-cream, #FAF6EE);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+}
+
+/* Drawer / Offcanvas Mobile (< 992px) Tanpa Ketergantungan Animasi Masuk */
+.peminjam-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(31, 31, 29, 0.45);
+    z-index: 1040;
+}
+
+.peminjam-drawer-backdrop[hidden] {
+    display: none;
+}
+
+.peminjam-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    max-width: 85vw;
+    background-color: var(--ps-cream-deep, #F2EADB);
+    border-right: 1.5px solid var(--ps-sand, #E2D7C8);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+}
+
+.peminjam-drawer[hidden] {
+    display: none;
+}
+
+.peminjam-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    background-color: var(--ps-cream, #FAF6EE);
+    color: var(--ps-charcoal, #1F1F1D);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+    .peminjam-topbar {
+        padding: 12px 16px;
+    }
+
+    .peminjam-topbar-title {
+        font-size: 20px;
+    }
+
+    .peminjam-content {
+        padding: 18px 16px 28px;
+    }
+
+    .peminjam-footer {
+        padding: 12px 16px;
+    }
+}
+

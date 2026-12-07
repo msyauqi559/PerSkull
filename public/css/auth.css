@@ -1,0 +1,1271 @@
+/* ========================================================
+   PerSkull Auth Stylesheet - Warm Dashboard Card System
+   Halaman Login & Registrasi Anggota
+   Palet: Charcoal #1F1F1D, Amber #D88A22, Warm Gray #7C756C,
+          Sand #E2D7C8, Cream #FAF6EE, Amber Muda #F6E3C4,
+          Amber Tua #8A5410, Hijau #2F6B45, Merah #A63A2B (Latar #F8DDD7)
+   Font: Fraunces (display >= 20px) & Plus Jakarta Sans (body & UI)
+   ======================================================== */
+
+/* 1. Base Reset & Typography */
+html, body.auth-body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: var(--ps-font-body);
+    color: var(--ps-charcoal, #1F1F1D);
+    background-color: var(--ps-cream, #FAF6EE);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Autofill Browser Override (Mencegah Latar Belakang Biru) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: #1F1F1D !important;
+    caret-color: #1F1F1D !important;
+    transition: background-color 5000000s ease-in-out 0s !important;
+}
+
+/* 3. Header Global Tipis (Khusus /admin/login) */
+.auth-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--ps-sand, #E2D7C8);
+    background-color: var(--ps-cream, #FAF6EE);
+}
+
+.auth-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.auth-brand-icon-charcoal {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background-color: var(--ps-charcoal, #1F1F1D);
+    color: var(--ps-amber, #D88A22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.auth-brand-text {
+    font-family: var(--ps-font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+}
+
+.auth-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ps-charcoal, #1F1F1D);
+    background-color: #FFFFFF;
+    color: var(--ps-charcoal, #1F1F1D);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 150ms ease;
+}
+
+.auth-back-link:hover {
+    background-color: var(--ps-sand, #E2D7C8);
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+/* 4. Footer Tipis Baris Bawah */
+.auth-footer {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 14px 24px;
+    border-top: 1px solid var(--ps-sand, #E2D7C8);
+    background-color: var(--ps-cream, #FAF6EE);
+    font-size: 12.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+}
+
+.auth-footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.auth-footer-credit {
+    color: var(--ps-warm-gray, #7C756C);
+}
+
+/* 5. Main Area & Split Layout */
+.auth-main {
+    min-height: calc(100vh - 54px);
+    display: flex;
+    align-items: stretch;
+}
+
+.auth-page-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 54px);
+    display: flex;
+    flex-direction: row;
+    background-color: var(--ps-cream, #FAF6EE);
+}
+
+/* ========================================================
+   6. Kolom Form (Latar Krem)
+   ======================================================== */
+.auth-col-form {
+    flex: 1.1;
+    min-width: 340px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+    animation: authCardFadeUp 0.4s ease-out;
+}
+
+.auth-col-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--ps-sand, #E2D7C8);
+    width: 100%;
+}
+
+.auth-form-center-box {
+    max-width: 440px;
+    width: 100%;
+    margin: auto auto;
+    padding: 0;
+}
+
+.auth-form-wide {
+    max-width: 500px;
+}
+
+@keyframes authCardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pemilih Pil Dua Segmen (Masuk | Daftar) - 50/50 Full Width */
+.auth-pill-switch {
+    display: flex;
+    width: 100%;
+    padding: 5px;
+    background-color: #F2EADB;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 999px;
+    gap: 6px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+}
+
+.auth-switch-tab {
+    flex: 1;
+    text-align: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    transition: all 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-switch-tab.active {
+    background-color: var(--ps-charcoal, #1F1F1D);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(31, 31, 29, 0.14);
+}
+
+.auth-switch-tab:not(.active):hover {
+    background-color: var(--ps-sand, #E2D7C8);
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+/* Judul & Subjudul */
+.auth-title-large {
+    font-family: var(--ps-font-display);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    text-wrap: balance;
+    color: var(--ps-charcoal, #1F1F1D);
+    margin-bottom: 6px;
+    line-height: 1.15;
+}
+
+.auth-subtitle-text {
+    font-size: 15px;
+    color: var(--ps-warm-gray, #7C756C);
+    margin-bottom: 24px;
+}
+
+.auth-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    margin-bottom: 14px;
+    margin-top: 8px;
+}
+
+.auth-group-heading::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background-color: var(--ps-sand, #E2D7C8);
+}
+
+/* ========================================================
+   7. Form Inputs (Bentuk Pil Tegas 52px)
+   ======================================================== */
+.auth-field-group {
+    margin-bottom: 18px;
+}
+
+.auth-field-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ps-charcoal, #1F1F1D);
+    margin-bottom: 6px;
+}
+
+.auth-pill-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: transform 180ms ease;
+}
+
+.auth-pill-wrapper:focus-within {
+    transform: translateY(-2px);
+}
+
+.auth-pill-wrapper:focus-within .auth-pill-icon {
+    color: var(--ps-amber, #D88A22) !important;
+    transform: scale(1.15);
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.auth-pill-icon {
+    position: absolute;
+    left: 18px;
+    color: var(--ps-warm-gray, #7C756C);
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 2;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.auth-input-pill {
+    width: 100%;
+    height: 52px;
+    padding: 12px 20px 12px 48px;
+    font-family: var(--ps-font-body);
+    font-size: 14.5px;
+    color: var(--ps-charcoal, #1F1F1D);
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-charcoal, #1F1F1D);
+    border-radius: 999px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    box-sizing: border-box;
+}
+
+.auth-input-pill:-webkit-autofill,
+.auth-input-pill:-webkit-autofill:hover,
+.auth-input-pill:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: var(--ps-charcoal, #1F1F1D) !important;
+    caret-color: var(--ps-charcoal, #1F1F1D);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.auth-input-pill:hover:not(:focus):not(.is-invalid) {
+    border-color: var(--ps-amber-hover, #C27817);
+    background-color: #FCFBF7;
+}
+
+.auth-input-pill:focus {
+    border-color: var(--ps-amber, #D88A22);
+    box-shadow: 0 0 0 3.5px rgba(216, 138, 34, 0.25);
+    outline: none;
+    background-color: #FFFFFF;
+}
+
+.auth-input-with-toggle {
+    padding-right: 50px;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 8px;
+    color: var(--ps-warm-gray, #7C756C);
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 150ms ease;
+    z-index: 3;
+}
+
+.auth-password-toggle:hover,
+.auth-password-toggle:focus {
+    color: var(--ps-charcoal, #1F1F1D);
+    outline: none;
+}
+
+/* Status Error Kolom */
+.auth-input-pill.is-invalid,
+.auth-input-pill.has-error {
+    border-color: #A63A2B !important;
+    background-color: #F8DDD7 !important;
+}
+
+.auth-input-pill.is-invalid:focus,
+.auth-input-pill.has-error:focus {
+    box-shadow: 0 0 0 3px rgba(166, 58, 43, 0.22) !important;
+}
+
+.auth-field-error-msg {
+    font-size: 12px;
+    font-weight: 600;
+    color: #A63A2B;
+    margin-top: 5px;
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ========================================================
+   8. Tombol Pil (Amber & Nonaktif)
+   ======================================================== */
+.btn-auth-pill {
+    width: 100%;
+    height: 52px;
+    border-radius: 999px;
+    border: none;
+    font-family: var(--ps-font-body);
+    font-size: 15.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 150ms ease;
+    box-sizing: border-box;
+}
+
+.btn-auth-pill-amber {
+    background-color: var(--ps-amber, #D88A22);
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.btn-auth-pill-amber:hover:not(.is-disabled):not(:disabled) {
+    background-color: var(--ps-amber-hover, #C27817);
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.btn-auth-pill-amber .btn-icon-arrow {
+    font-size: 18px;
+    transition: transform 150ms ease;
+}
+
+.btn-auth-pill-amber:hover:not(.is-disabled):not(:disabled) .btn-icon-arrow {
+    transform: translateX(4px);
+}
+
+/* Status Nonaktif (Tampilan Sand Abu) */
+.btn-auth-pill.is-disabled,
+.btn-auth-pill:disabled {
+    background-color: var(--ps-sand, #E2D7C8) !important;
+    color: var(--ps-warm-gray, #7C756C) !important;
+    cursor: not-allowed;
+    box-shadow: none !important;
+}
+
+.btn-auth-pill.is-disabled .btn-icon-arrow,
+.btn-auth-pill:disabled .btn-icon-arrow {
+    transform: none !important;
+}
+
+.auth-submit-btn-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-submit-btn-wrapper.is-disabled {
+    cursor: not-allowed;
+}
+
+.auth-submit-btn-wrapper.is-disabled .btn-auth-pill {
+    pointer-events: none;
+}
+
+.auth-helper-text {
+    font-size: 12px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* Tautan Bawah & Underline */
+.auth-bottom-nav {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+}
+
+.auth-link-amber-underlined {
+    color: var(--ps-amber-dark, #8A5410);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 4px;
+    transition: color 150ms ease;
+}
+
+.auth-link-amber-underlined:hover {
+    color: #5A3508;
+}
+
+.auth-link-admin {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ps-warm-gray, #7C756C);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 150ms ease;
+}
+
+.auth-link-admin:hover {
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+/* ========================================================
+   9. Kartu Buku Tertunda di Atas Judul
+   ======================================================== */
+.auth-pending-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(31, 31, 29, 0.04);
+}
+
+.auth-pending-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background-color: var(--ps-amber-light, #F6E3C4);
+    color: var(--ps-amber-dark, #8A5410);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.auth-pending-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ps-warm-gray, #7C756C);
+}
+
+.auth-pending-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+/* Alert Inline */
+.auth-inline-alert {
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.auth-inline-alert i {
+    font-size: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.auth-alert-error {
+    background-color: #F8DDD7;
+    color: #A63A2B;
+    border: 1px solid rgba(166, 58, 43, 0.25);
+}
+
+/* ========================================================
+   10. Daftar 5 Syarat Password
+   ======================================================== */
+.auth-pass-requirements {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-req-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    transition: color 150ms ease;
+}
+
+.auth-req-indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    transition: all 150ms ease;
+    flex-shrink: 0;
+}
+
+.auth-req-row.fulfilled {
+    color: var(--ps-charcoal, #1F1F1D);
+    font-weight: 600;
+}
+
+.auth-req-row.fulfilled .auth-req-indicator {
+    background-color: var(--ps-status-green, #2F6B45);
+    border-color: var(--ps-status-green, #2F6B45);
+    color: #FFFFFF;
+    animation: reqPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes reqPop {
+    0% { transform: scale(0.7); }
+    50% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+}
+
+.auth-match-hint {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+    padding-left: 12px;
+}
+
+/* ========================================================
+   11. Panel Editorial Kanan (Login: Amber, Register: Charcoal)
+   ======================================================== */
+.auth-col-panel {
+    flex: 0.9;
+    padding: 16px;
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+/* Panel Amber (Halaman Login) */
+.auth-amber-card {
+    position: relative;
+    width: 100%;
+    border-radius: 32px;
+    background-color: var(--ps-amber, #D88A22);
+    overflow: hidden;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+/* Lingkaran Dekoratif Tegas (Tanpa Gradasi Buram) */
+.auth-circle-deco {
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.auth-circle-charcoal-tr {
+    width: 320px;
+    height: 320px;
+    background-color: var(--ps-charcoal, #1F1F1D);
+    top: -100px;
+    right: -100px;
+}
+
+.auth-circle-cream-bl {
+    width: 280px;
+    height: 280px;
+    background-color: var(--ps-amber-light, #F6E3C4);
+    bottom: -90px;
+    left: -90px;
+}
+
+.auth-circle-amber-br {
+    width: 340px;
+    height: 340px;
+    background-color: var(--ps-amber, #D88A22);
+    bottom: -110px;
+    right: -110px;
+}
+
+/* Stage Ilustrasi 3 Buku & Floating Chips */
+.auth-illustration-stage {
+    position: relative;
+    width: min(100%, 340px);
+    margin: auto auto;
+    z-index: 5;
+    padding: 28px 16px;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.auth-books-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.auth-books-svg .book-drift-left {
+    animation: authBookFloatA 5.5s ease-in-out infinite alternate;
+}
+
+.auth-books-svg .book-drift-center {
+    animation: authBookFloatB 4.2s ease-in-out infinite alternate;
+}
+
+.auth-books-svg .book-drift-right {
+    animation: authBookFloatC 6s ease-in-out infinite alternate;
+}
+
+@keyframes authBookFloatA {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-7px); }
+}
+
+@keyframes authBookFloatB {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-9px); }
+}
+
+@keyframes authBookFloatC {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-6px); }
+}
+
+/* Floating Chips */
+.auth-floating-chip {
+    position: absolute;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 999px;
+    padding: 7px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ps-charcoal, #1F1F1D);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    z-index: 8;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+}
+
+.auth-chip-tersedia {
+    top: 4px;
+    left: 4px;
+    animation: floatChip1 5s ease-in-out infinite alternate;
+}
+
+.auth-chip-pinjam {
+    bottom: 12px;
+    right: 4px;
+    animation: floatChip2 6.5s ease-in-out infinite alternate;
+}
+
+/* Stage Kartu Anggota Real-Time pada Panel Registrasi */
+.auth-reg-card-stage {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin: auto auto;
+    z-index: 5;
+    padding: 24px 0;
+}
+
+.auth-chip-reg-1 {
+    top: 0px;
+    left: -10px;
+    animation: floatChip1 5s ease-in-out infinite alternate;
+}
+
+.auth-chip-reg-2 {
+    bottom: 8px;
+    right: -10px;
+    animation: floatChip2 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatChip1 {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-12px); }
+}
+
+@keyframes floatChip2 {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(12px); }
+}
+
+.auth-amber-footer-text {
+    position: relative;
+    z-index: 5;
+}
+
+.auth-amber-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ps-charcoal, #1F1F1D);
+    letter-spacing: -0.025em;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.auth-amber-subline {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ps-charcoal, #1F1F1D);
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+/* Panel Charcoal (Halaman Registrasi) */
+.auth-charcoal-card {
+    position: relative;
+    width: 100%;
+    border-radius: 32px;
+    background-color: var(--ps-charcoal, #1F1F1D);
+    overflow: hidden;
+    padding: 44px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.auth-charcoal-inner {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.auth-charcoal-heading {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--ps-cream, #FAF6EE);
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+    line-height: 1.25;
+}
+
+.auth-charcoal-subline {
+    font-size: 14px;
+    color: var(--ps-text-muted-on-dark, #B9B1A5);
+    margin-bottom: 28px;
+}
+
+/* Tiga Langkah Bernomor */
+.auth-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.auth-step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.auth-step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: var(--ps-amber, #D88A22);
+    color: var(--ps-charcoal, #1F1F1D);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.auth-step-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+
+.auth-step-desc {
+    font-size: 12.5px;
+    color: var(--ps-text-muted-on-dark, #B9B1A5);
+}
+
+.auth-circle-amber-bl {
+    width: 320px;
+    height: 320px;
+    background-color: var(--ps-amber, #D88A22);
+    bottom: -110px;
+    left: -110px;
+}
+
+.auth-circle-sand-tr {
+    width: 220px;
+    height: 220px;
+    background-color: var(--ps-sand, #E2D7C8);
+    opacity: 0.16;
+    top: -80px;
+    right: -80px;
+}
+
+.auth-member-card-preview {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    color: var(--ps-charcoal, #1F1F1D);
+    transform: rotate(-1.5deg);
+    transition: transform 250ms ease;
+}
+
+.auth-member-card-preview:hover {
+    transform: rotate(0deg);
+}
+
+.auth-card-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ps-sand, #E2D7C8);
+}
+
+.auth-card-preview-brand {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+.auth-card-preview-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: var(--ps-amber-light, #F6E3C4);
+    color: var(--ps-amber-dark, #8A5410);
+}
+
+.auth-card-preview-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.auth-card-preview-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background-color: var(--ps-cream, #FAF6EE);
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--ps-warm-gray, #7C756C);
+    flex-shrink: 0;
+}
+
+.auth-card-preview-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ps-charcoal, #1F1F1D);
+    max-width: 190px;
+}
+
+.auth-card-preview-id {
+    font-size: 11.5px;
+    color: var(--ps-warm-gray, #7C756C);
+}
+
+.auth-card-preview-barcode {
+    margin: 10px 0 12px 0;
+    padding: 6px 10px;
+    background-color: var(--ps-cream, #FAF6EE);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    border: 1px dashed var(--ps-sand, #E2D7C8);
+}
+
+.auth-barcode-svg {
+    width: 100%;
+    max-width: 210px;
+    height: 22px;
+    display: block;
+}
+
+.auth-card-preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+}
+
+.auth-card-status-pill {
+    color: var(--ps-status-green, #2F6B45);
+    background-color: var(--ps-status-green-bg, #E1F0E6);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+}
+
+.auth-card-school-name {
+    color: var(--ps-warm-gray-dark, #5F594F);
+    font-weight: 600;
+}
+
+/* ========================================================
+   12. Toast Notifikasi Global (Non-Blocking)
+   ======================================================== */
+.auth-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 380px;
+    width: calc(100% - 32px);
+    pointer-events: none;
+}
+
+.auth-toast-card {
+    pointer-events: auto;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--ps-sand, #E2D7C8);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 30px rgba(31, 31, 29, 0.12);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    animation: toastSlideIn 0.35s ease-out;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.auth-toast-card.toast-hiding {
+    opacity: 0;
+    transform: translateX(16px);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-toast-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+}
+
+.auth-toast-card.toast-error::before {
+    background-color: var(--ps-status-red, #A63A2B);
+}
+
+.auth-toast-card.toast-warning::before {
+    background-color: var(--ps-amber, #D88A22);
+}
+
+.auth-toast-card.toast-success::before {
+    background-color: var(--ps-status-green, #2F6B45);
+}
+
+.auth-toast-card.toast-info::before {
+    background-color: var(--ps-amber-dark, #8A5410);
+}
+
+.auth-toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.auth-toast-card.toast-error .auth-toast-icon {
+    color: var(--ps-status-red, #A63A2B);
+}
+
+.auth-toast-card.toast-warning .auth-toast-icon {
+    color: var(--ps-amber, #D88A22);
+}
+
+.auth-toast-card.toast-success .auth-toast-icon {
+    color: var(--ps-status-green, #2F6B45);
+}
+
+.auth-toast-card.toast-info .auth-toast-icon {
+    color: var(--ps-amber-dark, #8A5410);
+}
+
+.auth-toast-content {
+    flex: 1;
+}
+
+.auth-toast-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ps-charcoal, #1F1F1D);
+    margin-bottom: 2px;
+}
+
+.auth-toast-message {
+    font-size: 12.5px;
+    color: var(--ps-warm-gray-dark, #5F594F);
+    line-height: 1.45;
+    margin-bottom: 0;
+}
+
+.auth-toast-close {
+    background: transparent;
+    border: none;
+    color: var(--ps-warm-gray, #7C756C);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: color 150ms ease;
+}
+
+.auth-toast-close:hover {
+    color: var(--ps-charcoal, #1F1F1D);
+}
+
+/* ========================================================
+   13. Responsif Breakpoints (< 992px & < 576px)
+   ======================================================== */
+@media (max-width: 991.98px) {
+    .auth-page-wrapper {
+        flex-direction: column;
+    }
+
+    /* Panel menjadi pita ringkas di atas form pada layar kecil */
+    .auth-page-login {
+        flex-direction: column-reverse;
+    }
+
+    .auth-page-register {
+        flex-direction: column;
+    }
+
+    .auth-col-panel {
+        flex: none;
+        width: 100%;
+        padding: 12px 16px;
+    }
+
+    .auth-amber-card {
+        padding: 18px 24px;
+        min-height: 90px;
+        border-radius: 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .auth-amber-card .auth-illustration-stage,
+    .auth-amber-card .auth-reg-card-stage,
+    .auth-amber-card .auth-circle-deco,
+    .auth-amber-card .auth-amber-subline {
+        display: none !important;
+    }
+
+    .auth-amber-heading {
+        font-size: 18px;
+        margin-bottom: 0;
+    }
+
+    .auth-charcoal-card {
+        padding: 20px 24px;
+        min-height: 110px;
+        border-radius: 24px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .auth-charcoal-card .auth-steps-list,
+    .auth-charcoal-card .auth-member-card-preview,
+    .auth-charcoal-card .auth-circle-deco,
+    .auth-charcoal-card .auth-charcoal-subline {
+        display: none !important;
+    }
+
+    .auth-charcoal-heading {
+        font-size: 20px;
+        margin-bottom: 0;
+    }
+
+    .auth-col-form {
+        padding: 24px 20px;
+    }
+
+    .auth-title-large {
+        font-size: 30px;
+    }
+
+    .auth-toast-container {
+        top: auto;
+        bottom: 20px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-header {
+        padding: 12px 16px;
+    }
+
+    .auth-back-link span {
+        display: none;
+    }
+
+    .auth-back-link {
+        padding: 8px 12px;
+    }
+
+    .auth-footer {
+        padding: 12px 16px;
+    }
+
+    .auth-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ========================================================
+   15. Prefers Reduced Motion
+   ======================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
